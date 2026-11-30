@@ -1,43 +1,109 @@
-SignCraft 2.0 - Email signature studio
-======================================
+<div align="center">
 
-HOW TO RUN
-  Double-click index.html. That's it.
-  No install, no build step, no server, no account. Works offline.
-  (Keep the css/ and js/ folders next to index.html.)
+<img src="assets/banner.svg" alt="SignCraft: email signature studio" width="100%">
 
-WHAT'S INSIDE
-  index.html            App shell
-  css/app.css           Token-based app UI (light, dark and system options)
-  css/fire.css          FIRE theme (default): animated orange/black flame background + frosted-glass dashboards
-  js/fire.js            Fire extras: pointer parallax, rising embers, pauses when tab is hidden
-  js/data.js            Fonts, palettes, 16 design systems, categories, sample content
-  js/engine.js          Validation, escaping, style resolution, email-safe HTML helpers
-  js/blueprints.js      16 composition archetypes x 5 variants = 80 base blueprints
-  js/library.js         80 x 16 = 1,280 templates, search, filters, sorting
-  js/store.js           State + localStorage persistence, import sanitising
-  js/ui.js              Icons, modals, toasts, clipboard, template cards
-  js/views-*.js         Dashboard, explorer, editor, designs, brand, history, settings
-  js/app.js             Router and global actions
+<br>
 
-HOW THE 1,280 TEMPLATES WORK
-  Each template = one layout blueprint x one design system. Systems change colour AND
-  typography, name casing, radius, borders, dividers, avatar shape, spacing and gradients,
-  so variants differ in more than colour. IDs look like sc-07-obsidian.
+**Design professional email signatures in minutes. 1,280 templates, email-safe HTML, 100% offline.**
 
-EXPORT
-  Signatures are table-based with inline CSS only: no flex/grid, no scripts, no backdrop-filter.
-  Icons are text/colour based (never hosted images). Copy signature, Copy HTML, Download .html,
-  and a rendered preview of the exact exported file are all in the editor.
-  Notes: Gmail limit is 10,000 characters (a live meter is shown) and Gmail blocks embedded
-  (uploaded) images - use public https:// image links. Outlook for Windows draws square corners.
+<a href="#-see-the-impact">Email impact</a> ·
+<a href="#-feature-tour">Feature tour</a> ·
+<a href="#-features">Features</a> ·
+<a href="#-quick-start">Quick start</a> ·
+<a href="#-how-it-works">How it works</a>
 
-DATA
-  Everything stays in your browser (localStorage). Settings > Export a full backup moves it
-  between devices. Design files (.signcraft.json) can be imported under My designs.
+</div>
 
+<img src="assets/divider.svg" width="100%" alt="">
 
-FIRE THEME
-  Default look. Change under Settings > Appearance > Theme (Fire / Light / Dark / System).
-  Motion > Reduced (or your OS reduced-motion setting) freezes the flames and hides the embers.
-  Signature previews stay on light/dark 'paper' and exports are unchanged.
+## ✉️ See the impact
+
+Same email, two very different impressions. Without a signature the reader is left asking who you are, what you do and how to reach you. With a SignCraft signature, name, role, contact details, links and brand are all there at a glance.
+
+<img src="assets/email-compare.svg" alt="Email without a signature versus with a SignCraft signature" width="100%">
+
+<img src="assets/email-reveal.svg" alt="Animated story: a plain email turns professional once a signature is added" width="100%">
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+## 🎬 Feature tour
+
+Every screen below is a real screenshot of the app, shown in the **Fire** theme.
+
+### 1. Dashboard
+<img src="assets/sections/01-dashboard.svg" alt="Dashboard" width="100%">
+
+### 2. Signature editor
+<img src="assets/sections/02-editor.svg" alt="Signature editor" width="100%">
+
+### 3. My designs
+<img src="assets/sections/03-my-designs.svg" alt="My designs" width="100%">
+
+### 4. Explore templates
+<img src="assets/sections/04-explore.svg" alt="Explore templates with filters and pagination" width="100%">
+
+### 5. My favorites
+<img src="assets/sections/05-favorites.svg" alt="My favorites" width="100%">
+
+### 6. Recently used
+<img src="assets/sections/06-recently-used.svg" alt="Recently used templates" width="100%">
+
+### 7. Brand colors
+<img src="assets/sections/07-brand-colors.svg" alt="Brand colours and contrast check" width="100%">
+
+### 8. Export history
+<img src="assets/sections/08-export-history.svg" alt="Export history" width="100%">
+
+### 9. Themes and motion
+<img src="assets/sections/09-themes-motion.svg" alt="Light, Dark, Fire and reduced motion settings" width="100%">
+
+### 10. Backup and privacy
+<img src="assets/sections/10-backup-privacy.svg" alt="Backup, restore and reset" width="100%">
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+## ✨ Features
+
+<img src="assets/features.svg" alt="SignCraft features" width="100%">
+
+## 🧭 How it works
+
+<img src="assets/how-it-works.svg" alt="Pick a template, make it yours, copy and paste" width="100%">
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+## 🚀 Quick start
+
+1. Download or clone this repository.
+2. Open `index.html` in any modern browser (double-click it).
+3. Pick a template, edit it, then use **Copy signature** or **Copy HTML**.
+4. Paste into your email app's signature settings.
+
+No install, no build step, no server, no account.
+
+## 🔒 Privacy
+
+Everything is stored in your browser (`localStorage`). Nothing is uploaded. Export a full backup from **Settings** to move your designs to another device. The export history records only the action, never your signature content.
+
+## 🎨 Themes
+
+Choose **Fire** (animated glass, default), **Light**, **Dark** or **System** under *Settings → Appearance*. *Motion → Reduced* freezes the flames and respects your OS reduced-motion setting. Signature previews and exports are never affected by the theme.
+
+## 🗂 Project structure
+
+```
+index.html          App shell
+css/app.css         Token-based UI (light, dark, system)
+css/fire.css        Fire theme: animated background + glass panels
+js/                 App logic, editor, template engine and library
+assets/             README visuals (animated SVGs)
+```
+
+## 📬 Pasting tips
+
+- **Gmail:** use *Copy signature*, then paste into Settings → Signature. Use public https image links; Gmail does not accept pasted local images.
+- **Outlook / Apple Mail:** paste the copied signature into the signature editor. Use *Copy HTML* if your client asks for source.
+
+<br>
+
+<img src="assets/footer.svg" alt="Crafted with care by MUdevelops" width="100%">
