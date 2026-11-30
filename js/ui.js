@@ -38,7 +38,9 @@
     save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
     sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 1.8L21.5 19.5l-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
-    pen2: '<path d="M4 20h4L19 9l-4-4L4 16z"/>'
+    pen2: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+    more: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+    copy2: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
   };
   const icon = (n, s) => `<svg width="${s || 18}" height="${s || 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`;
 
@@ -75,7 +77,7 @@
     const back = document.createElement('div');
     back.className = 'modal-back';
     const prevFocus = document.activeElement;
-    back.innerHTML = `<div class="modal glass${o.wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(o.title)}"><header><h2>${esc(o.title)}</h2><button class="btn icon ghost" data-close aria-label="Close">${icon('x')}</button></header><div class="mb">${o.body || ''}</div>${o.actions ? `<footer>${o.actions}</footer>` : ''}</div>`;
+    back.innerHTML = `<div class="modal${o.wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(o.title)}"><header><h2>${esc(o.title)}</h2><button class="btn icon ghost" data-close aria-label="Close">${icon('x')}</button></header><div class="mb">${o.body || ''}</div>${o.actions ? `<footer>${o.actions}</footer>` : ''}</div>`;
     root.appendChild(back);
     const close = (val) => {
       back.remove(); modalStack = modalStack.filter(m => m !== api);
@@ -164,7 +166,7 @@
   }
 
   /* ---------- template cards & miniature fitting ---------- */
-  const heart = on => `<button class="fav-btn" data-act="fav" aria-pressed="${on}" aria-label="${on ? 'Remove from favorites' : 'Add to favorites'}" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon('heart', 16)}</button>`;
+  const heart = on => `<button class="fav-btn" data-act="fav" aria-pressed="${on}" aria-label="${on ? 'Remove from favorites' : 'Add to favorites'}" data-tip="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon('heart', 16)}</button>`;
 
   function previewHTML(tpl, D) { return SC.engine.render(tpl, D, {}); }
 
@@ -175,7 +177,7 @@
     return `<article class="tcard${opts.active ? ' active' : ''}" data-id="${tpl.id}">
       <div class="tprev${dk ? ' dk' : ''}" data-act="preview" role="button" tabindex="0" aria-label="Preview ${esc(tpl.name)}"><div class="tfit"><div class="tin">${previewHTML(tpl, D)}</div></div>${heart(fav)}</div>
       <div class="tmeta"><h3 title="${esc(tpl.name)}">${esc(tpl.name)}</h3><p class="cat">${esc(tpl.category)}</p><p class="st">${esc(tpl.styleLine)}, ${tpl.tone}</p></div>
-      <div class="tact"><button class="btn sm" data-act="preview">${icon('eye', 15)} Preview</button><button class="btn sm primary" data-act="customize">${icon('pen', 15)} Customize</button></div>
+      <div class="tact"><button class="btn sm" data-act="preview">Preview</button><button class="btn sm primary" data-act="customize">Customize</button></div>
     </article>`;
   }
   function mini(tpl, D, active, label) {

@@ -83,7 +83,9 @@
 
   function load() {
     const s = store.s;
-    s.settings = Object.assign({ theme: 'midnight', motion: 'auto', previewBg: 'light', perPage: 30, defaultMode: 'person' }, read('settings', {}));
+    s.settings = Object.assign({ theme: 'fire', motion: 'auto', previewBg: 'light', perPage: 30, defaultMode: 'person' }, read('settings', {}));
+    /* one-time switch to the new Fire theme for existing installs; Settings can change it back */
+    if (s.settings.fireV !== 1) { s.settings.theme = 'fire'; s.settings.fireV = 1; try { write('settings', s.settings); } catch (e) {} }
     s.favorites = read('favorites', []).filter(id => SC.lib.byId[id]);
     s.recents = read('recents', []).filter(r => r && SC.lib.byId[r.id]).slice(0, 40);
     s.usage = read('usage', {});

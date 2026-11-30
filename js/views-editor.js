@@ -69,7 +69,7 @@
         <input class="input" data-sc="url" data-i="${i}" placeholder="linkedin.com/in/yourname" maxlength="300" value="${esc(s.url)}" aria-label="Link">
         ${s.type === 'custom' ? `<input class="input" data-sc="label" data-i="${i}" placeholder="Link label" maxlength="24" value="${esc(s.label)}" aria-label="Link label">` : ''}
         <span class="msg" data-msg="social:${i}"></span></div>
-        <div class="tools"><button class="btn sm icon" data-act="soc-up" data-i="${i}" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>${icon('up', 14)}</button><button class="btn sm icon" data-act="soc-down" data-i="${i}" aria-label="Move down" ${i === p.social.length - 1 ? 'disabled' : ''}>${icon('down', 14)}</button><button class="btn sm icon" data-act="soc-del" data-i="${i}" aria-label="Remove link">${icon('trash', 14)}</button></div></div>`).join('') || '<p class="msg" style="margin-bottom:8px">No social links yet.</p>'}</div>
+        <div class="tools"><button class="btn sm icon" data-act="soc-up" data-i="${i}" aria-label="Move up" data-tip="Move up" ${i === 0 ? 'disabled' : ''}>${icon('up', 14)}</button><button class="btn sm icon" data-act="soc-down" data-i="${i}" aria-label="Move down" data-tip="Move down" ${i === p.social.length - 1 ? 'disabled' : ''}>${icon('down', 14)}</button><button class="btn sm icon" data-act="soc-del" data-i="${i}" aria-label="Remove link">${icon('trash', 14)}</button></div></div>`).join('') || '<p class="msg" style="margin-bottom:8px">No social links yet.</p>'}</div>
       <div class="row-add">${SC.SOCIAL_TYPES.filter(t => t.id === 'custom' || !have.has(t.id)).slice(0, 8).map(t => `<button class="chip" data-act="soc-add" data-t="${t.id}">${icon('plus', 12)} ${t.label}</button>`).join('')}</div>
       <p class="msg" style="margin-top:8px">Up to 10 links. Use the arrows to reorder. Choose how they look under Style.</p>
       <h3 class="sec">Call-to-action buttons</h3>
@@ -157,22 +157,22 @@
   V.editor = () => {
     const html = `<div class="editor" id="editor" data-pane="edit">
       <div class="ed-switch"><div class="seg" role="group" aria-label="Editor pane"><button data-act="ed-pane" data-v="edit" aria-pressed="true">Edit</button><button data-act="ed-pane" data-v="preview" aria-pressed="false">Preview and export</button></div></div>
-      <section class="glass ed-panel" aria-label="Signature editor">
+      <section class="ed-panel" aria-label="Signature editor">
         <div class="tabs" role="tablist" aria-label="Editor sections">${TABS.map(t => `<button class="tab" role="tab" id="tab-${t[0]}" data-tab="${t[0]}" data-act="ed-tab" aria-selected="${t[0] === app.edTab}">${t[1]}</button>`).join('')}</div>
         <div class="tab-body" id="ed-body" role="tabpanel"></div>
       </section>
-      <section class="glass ed-studio" aria-label="Live preview">
+      <section class="ed-studio" aria-label="Live preview">
         <div class="studio-head"><label class="sr" for="d-name">Design name</label><input id="d-name" class="input" maxlength="80" value="${esc(D0().name)}" placeholder="Name this design">
-          <button class="btn primary" data-act="save-design">${icon('save', 16)} Save design</button><button class="btn" data-act="design-menu" aria-label="More design actions">More</button></div>
-        <p class="tpl-line" id="tpl-line"></p>
+          <button class="btn" data-act="save-design">${icon('save', 15)} Save design</button><button class="btn icon" data-act="design-menu" aria-label="More design actions" data-tip="More actions">${icon('more', 16)}</button></div>
+        <div class="studio-body"><p class="tpl-line" id="tpl-line"></p>
         <div class="studio-bar">
           <div class="seg" role="group" aria-label="Email background"><button data-act="stage-bg" data-v="light" aria-pressed="${app.stageBg === 'light'}">Light email</button><button data-act="stage-bg" data-v="dark" aria-pressed="${app.stageBg === 'dark'}">Dark email</button></div>
           <div class="seg" role="group" aria-label="Preview width"><button data-act="stage-w" data-v="desktop" aria-pressed="${app.stageW === 'desktop'}">${icon('desktop', 15)} Desktop</button><button data-act="stage-w" data-v="mobile" aria-pressed="${app.stageW === 'mobile'}">${icon('phone', 15)} Mobile</button></div>
           <span class="grow"></span><button class="btn sm" data-go="explore">Change template</button></div>
         <div class="stage-wrap" id="stage-wrap"><div class="stage" id="stage" aria-label="Signature preview"></div></div>
         <div class="meter"><i id="meter-i"></i></div><div class="meter-line"><span id="meter-t"></span><span>Gmail limit: 10,000 characters</span></div>
-        <div class="issues" id="issues" aria-live="polite"></div>
-        <div class="exportbar"><button class="btn primary" data-act="copy-sig">${icon('copy', 16)} Copy signature</button><button class="btn" data-act="copy-html">${icon('code', 16)} Copy HTML</button><button class="btn" data-act="download">${icon('download', 16)} Download .html</button><button class="btn" data-act="preview-export">${icon('eye', 16)} Preview exported HTML</button><button class="btn" data-act="guide">${icon('mail', 16)} Install guide</button></div>
+        <div class="issues" id="issues" aria-live="polite"></div></div>
+        <div class="exportbar"><button class="btn primary" data-act="copy-sig">${icon('copy', 15)} Copy signature</button><button class="btn" data-act="copy-html">${icon('code', 15)} Copy HTML</button><button class="btn" data-act="download">${icon('download', 15)} Download</button><span class="grow"></span><button class="btn ghost" data-act="preview-export">${icon('eye', 15)} Preview</button><button class="btn ghost" data-act="guide">${icon('mail', 15)} Install guide</button></div>
         <p class="live" id="live" role="status">Copy the signature, then paste it into your email app's signature settings.</p>
       </section></div>`;
     return { html, mount() { renderTab(); app.refreshPreview(); } };

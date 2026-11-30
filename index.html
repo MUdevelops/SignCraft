@@ -1,27 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="fire">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignCraft · Email signature studio</title>
 <meta name="description" content="Design professional email signatures from 1,280 templates. Works offline, no account needed.">
-<meta name="theme-color" content="#0B1020">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2322d3ee'/%3E%3Cpath d='M8 22l2-6 9-9 4 4-9 9z' fill='%2304101c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#050302">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF6A1F'/%3E%3Cpath d='M8 22l2-6 9-9 4 4-9 9z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/fire.css">
 </head>
 <body>
+<div class="fire-bg" aria-hidden="true">
+  <div class="fl fl5"><i class="b b5"></i></div>
+  <div class="fl fl1"><i class="b b1"></i></div>
+  <div class="fl fl2"><i class="b b2"></i></div>
+  <div class="fl fl3"><i class="b b3"></i></div>
+  <div class="fl fl4"><i class="b b4"></i></div>
+  <div class="fl fl6"><i class="b b6"></i></div>
+  <div class="heat"></div><div class="veil"></div><div class="grain"></div>
+</div>
 <a class="skip" href="#view">Skip to content</a>
-<div class="ambient" aria-hidden="true"></div>
 <div class="shell">
-  <aside class="glass sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
   <div class="scrim" id="scrim" data-act="nav-close"></div>
   <div class="content">
-    <header class="glass topbar">
-      <button class="btn icon ghost" data-act="nav-open" aria-label="Open navigation">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    <header class="topbar">
+      <button class="btn icon ghost menu-btn" data-act="nav-open" aria-label="Open navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
       <span class="brand-mini">SignCraft</span>
-      <button class="btn sm primary" data-act="new-design">New</button>
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+      <span class="grow"></span>
+      <div class="search"><label class="sr" for="top-q">Search templates</label>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input id="top-q" class="input" data-search-go placeholder="Search templates" autocomplete="off"><span class="kbd" aria-hidden="true">/</span></div>
+      <button class="btn sm primary" data-act="new-design">New signature</button>
     </header>
     <main id="view" tabindex="-1" aria-live="polite"></main>
   </div>
@@ -31,7 +45,7 @@
 <input type="file" id="ed-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
 <input type="file" id="imp-file" accept=".json,application/json" hidden>
 <input type="file" id="bak-file" accept=".json,application/json" hidden>
-<noscript><p style="padding:24px;color:#fff">SignCraft needs JavaScript to run. It works fully offline once opened.</p></noscript>
+<noscript><p style="padding:24px">SignCraft needs JavaScript to run. It works fully offline once opened.</p></noscript>
 
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>
@@ -43,5 +57,6 @@
 <script src="js/views-editor.js"></script>
 <script src="js/views-misc.js"></script>
 <script src="js/app.js"></script>
+<script src="js/fire.js"></script>
 </body>
 </html>

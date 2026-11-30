@@ -6,16 +6,18 @@
   const A = app.actions = app.actions || {};
 
   const NAV = [
-    ['dashboard', 'Dashboard', 'dashboard'], ['explore', 'Explore templates', 'explore'], ['favorites', 'My favorites', 'heart'],
-    ['recent', 'Recently used', 'clock'], ['designs', 'My designs', 'layers'], ['editor', 'Signature editor', 'pen'],
-    ['brand', 'Brand colors', 'palette'], ['history', 'Export history', 'download'], ['settings', 'Settings', 'settings']
+    ['', [['dashboard', 'Dashboard', 'dashboard']]],
+    ['Create', [['editor', 'Signature editor', 'pen'], ['designs', 'My designs', 'layers']]],
+    ['Templates', [['explore', 'Explore templates', 'explore'], ['favorites', 'My favorites', 'heart'], ['recent', 'Recently used', 'clock']]],
+    ['Brand and exports', [['brand', 'Brand colors', 'palette'], ['history', 'Export history', 'download']]]
   ];
+  const navItem = ([id, label, ic]) => `<a class="nav-item" href="#/${id}" data-nav="${id}">${icon(ic, 18)}<span>${label}</span><span class="nav-count" data-count="${id}" hidden></span></a>`;
   const TITLES = { dashboard: 'Dashboard', explore: 'Explore templates', favorites: 'My favorites', recent: 'Recently used', designs: 'My designs', editor: 'Signature editor', brand: 'Brand colors', history: 'Export history', settings: 'Settings' };
 
   function renderSidebar() {
-    $('#sidebar').innerHTML = `<a class="brand" href="#/dashboard" aria-label="SignCraft home"><span class="brand-mark">${icon('pen2', 20)}</span><span><b>SignCraft</b><small>Email signature studio</small></span></a>
-      <nav class="nav" aria-label="Main">${NAV.map(([id, label, ic], i) => `${i === 5 || i === 6 ? '<div class="nav-sep"></div>' : ''}<a class="nav-item" href="#/${id}" data-nav="${id}">${icon(ic, 19)}<span>${label}</span><span class="nav-count" data-count="${id}" hidden></span></a>`).join('')}</nav>
-      <div class="side-foot"><b>${num(lib.count)}</b> templates ready<br>Works offline, no account needed.</div>`;
+    $('#sidebar').innerHTML = `<a class="brand" href="#/dashboard" aria-label="SignCraft home"><span class="brand-mark">${icon('pen2', 16)}</span><span><b>SignCraft</b><small>Email signature studio</small></span></a>
+      <nav class="nav" aria-label="Main">${NAV.map(([label, items]) => `${label ? `<div class="nav-label">${label}</div>` : ''}${items.map(navItem).join('')}`).join('')}</nav>
+      <div class="side-foot">${navItem(['settings', 'Settings', 'settings'])}<p class="side-note">${num(lib.count)} templates. Works offline, no account needed.</p></div>`;
     app.updateBadges();
   }
   app.updateBadges = () => {
@@ -42,10 +44,12 @@
     const view = $('#view');
     const y = window.scrollY;
     const out = V[name](params);
+    view.dataset.view = name;
     view.innerHTML = out.html;
     view.classList.remove('view-enter'); void view.offsetWidth; if (!keepScroll) view.classList.add('view-enter');
     $$('.nav-item').forEach(a => { if (a.dataset.nav === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = TITLES[name] + ' · SignCraft';
+    const tt = $('#topbar-title'); if (tt) tt.textContent = TITLES[name];
     document.body.classList.remove('nav-open');
     if (out.mount) out.mount(view);
     if (keepScroll) window.scrollTo(0, y); else { window.scrollTo(0, 0); view.focus({ preventScroll: true }); }
@@ -55,7 +59,10 @@
 
   app.applySettings = () => {
     const st = store.s.settings;
-    document.documentElement.dataset.theme = st.theme === 'ember' ? 'ember' : 'midnight';
+    const th = st.theme;
+    const dark = th === 'dark' || th === 'fire' || (th === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = th === 'fire' ? 'fire' : dark ? 'dark' : 'light';
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = th === 'fire' ? '#050302' : dark ? '#14161A' : '#F6F5F2';
     document.documentElement.dataset.motion = st.motion === 'reduce' ? 'reduce' : 'auto';
   };
 
@@ -82,8 +89,32 @@
   document.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) { e.preventDefault(); e.target.click(); }
     if (e.key === 'Enter' && e.target.matches('[data-search-go]')) { e.preventDefault(); app.go('explore', { q: e.target.value }); }
-    if (e.key === 'Escape') document.body.classList.remove('nav-open');
+    if (e.key === 'Escape') { document.body.classList.remove('nav-open'); closeMenus(); }
+    if (e.key === '/' && !e.target.closest('input,textarea,select,[contenteditable]') && !e.metaKey && !e.ctrlKey) { const q = $('#top-q'); if (q && q.offsetParent) { e.preventDefault(); q.focus(); } }
+    // tabs and menus: arrow-key navigation
+    const tab = e.target.closest('[role="tab"]');
+    if (tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      const tabs = $$('[role="tab"]', tab.parentElement), i = tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1), n = tabs[(i + tabs.length) % tabs.length];
+      e.preventDefault(); n.focus(); n.click();
+    }
+    const mi = e.target.closest('.menu button');
+    if (mi && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const items = $$('button', mi.parentElement), i = items.indexOf(mi) + (e.key === 'ArrowDown' ? 1 : -1);
+      e.preventDefault(); items[(i + items.length) % items.length].focus();
+    }
   });
+  system_theme_hook();
+  function system_theme_hook() { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (store.s.settings.theme === 'system') app.applySettings(); }); }
+
+  /* ---------- dropdown menus ---------- */
+  function closeMenus(except) { $$('.menu').forEach(m => { if (m !== except && !m.hidden) { m.hidden = true; const b = m.previousElementSibling; if (b) b.setAttribute('aria-expanded', 'false'); } }); }
+  A['menu'] = (el, e) => {
+    const m = el.nextElementSibling; if (!m) return;
+    e.stopPropagation(); const open = m.hidden;
+    closeMenus(m); m.hidden = !open; el.setAttribute('aria-expanded', String(open));
+    if (open) { const r = el.getBoundingClientRect(); m.classList.toggle('up', window.innerHeight - r.bottom < 220); const f = m.querySelector('button'); if (f) f.focus(); }
+  };
+  document.addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) closeMenus(); else if (e.target.closest('.menu button')) closeMenus(); });
 
   const tid = el => { const c = el.closest('[data-id]'); return c ? c.dataset.id : null; };
   const did = el => { const c = el.closest('[data-did]'); return c ? c.dataset.did : null; };

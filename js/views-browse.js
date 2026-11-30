@@ -47,45 +47,56 @@
     const favs = s.favorites.map(id => lib.byId[id]).filter(Boolean).slice(0, 8);
     const systems = SC.SYSTEMS.slice().sort((a, b) => b.w - a.w);
 
+    const dk = s.settings.previewBg === 'dark' ? ' dk' : '';
+    const hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+    const saved = s.designs.slice().sort((x, y) => y.updated - x.updated).slice(0, 4);
     const colls = FEATURED.map(cat => {
       const list = lib.sort(all.filter(t => t.category === cat), 'popular', ctx);
       const t = list[0];
-      return `<button class="glass coll" data-act="open-collection" data-cat="${esc(cat)}"><div class="tprev${s.settings.previewBg === 'dark' ? ' dk' : ''}"><div class="tfit"><div class="tin">${SC.engine.render(t, D, {})}</div></div></div><div class="cm"><b>${esc(cat)}</b><span>${num(list.length)} templates</span></div></button>`;
+      return `<button class="coll" data-act="open-collection" data-cat="${esc(cat)}"><div class="tprev${dk}"><div class="tfit"><div class="tin">${SC.engine.render(t, D, {})}</div></div></div><div class="cm"><b>${esc(cat)}</b><span>${num(list.length)} templates</span></div></button>`;
     }).join('');
 
     const html = `
-    <section class="glass hero">
-      <div>
-        <p class="muted" style="margin-bottom:8px">${first ? 'Welcome to SignCraft' : 'Welcome back'}</p>
-        <h1 class="display">Email signatures people remember.</h1>
-        <p class="lead" style="margin-top:12px">Browse ${num(lib.count)} professionally designed layouts, make one yours in the live editor, then copy clean HTML that holds up in Gmail, Outlook and Apple Mail.</p>
-        <div class="search"><span class="sr"><label for="dash-q">Search templates</label></span>${icon('search', 18)}<input id="dash-q" class="input" data-search-go placeholder="Search by style, industry or category, for example “law firm”" autocomplete="off"></div>
-        <div class="cta"><button class="btn primary lg" data-act="new-design">${icon('plus', 18)} Create new signature</button><button class="btn lg" data-go="explore">Explore templates</button></div>
-      </div>
-      <div class="hero-prev tprev${s.settings.previewBg === 'dark' ? ' dk' : ''}" data-act="goto-editor" role="button" tabindex="0" aria-label="Continue editing ${esc(s.design.name)}"><div class="tfit"><div class="tin">${SC.engine.render(cur, D, s.design.style)}</div></div></div>
+    <div class="page-head"><div>
+      <h1 class="display">${greet}</h1>
+      <p class="lead">${first ? 'Choose a template, make it yours, then copy clean HTML that works in Gmail, Outlook and Apple Mail.' : 'Pick up where you left off, or start a new signature.'}</p>
+      <div class="dash-search"><div class="search"><label class="sr" for="dash-q">Search templates</label>${icon('search', 16)}<input id="dash-q" class="input" data-search-go placeholder="Search ${num(lib.count)} templates, for example “law firm”" autocomplete="off"></div>
+        <button class="btn primary lg" data-act="new-design">${icon('plus', 16)} Create signature</button></div>
+    </div></div>
+
+    <section class="stats" aria-label="Your workspace">
+      <a class="stat" href="#/explore"><b>${num(lib.count)}</b><span>Templates</span></a>
+      <a class="stat" href="#/designs"><b>${num(s.designs.length)}</b><span>Saved designs</span></a>
+      <a class="stat" href="#/favorites"><b>${num(s.favorites.length)}</b><span>Favorites</span></a>
+      <a class="stat" href="#/recent"><b>${num(s.recents.length)}</b><span>Recently used</span></a>
     </section>
 
-    <section class="stats" aria-label="Library at a glance">
-      <a class="glass stat" href="#/explore"><b>${num(lib.count)}</b><span>Templates available</span></a>
-      <a class="glass stat" href="#/favorites"><b>${num(s.favorites.length)}</b><span>Favorite signatures</span></a>
-      <a class="glass stat" href="#/recent"><b>${num(s.recents.length)}</b><span>Recently used</span></a>
-      <a class="glass stat" href="#/designs"><b>${num(s.designs.length)}</b><span>Saved designs</span></a>
-    </section>
-
-    <div class="row-head"><h2 class="h2">Featured collections</h2><a href="#/explore">See all ${SC.CATEGORIES.length} collections</a></div>
-    <div class="colls">${colls}</div>
-
-    <div class="row-head"><h2 class="h2">Recommended for you</h2><a href="#/explore">Browse everything</a></div>
-    <div class="strip" id="dash-rec">${cards(rec, D, s.design.templateId)}</div>
-
-    <div class="row-head"><h2 class="h2">Popular signature styles</h2><span class="muted small">${SC.SYSTEMS.length} design systems, ${SC.BLUEPRINTS.length} layouts each</span></div>
-    <div class="sys-grid">${systems.map(ds => `<button class="glass sys" data-act="open-system" data-ds="${ds.id}">${bars(ds)}<b>${esc(ds.name)}</b><span>${esc(ds.mood)}</span></button>`).join('')}</div>
+    <div class="dash-main">
+      <article class="resume">
+        <div class="tprev${dk}" data-act="goto-editor" role="button" tabindex="0" aria-label="Continue editing ${esc(s.design.name)}"><div class="tfit"><div class="tin">${SC.engine.render(cur, D, s.design.style)}</div></div></div>
+        <div class="resume-body"><span class="muted small">${first ? 'Sample design' : 'Current design'}${s.design.dirty ? '<span class="badge">Unsaved</span>' : ''}</span>
+          <h2 class="h2">${esc(s.design.name)}</h2><p class="muted small">${esc(cur.name)} · ${s.design.mode === 'business' ? 'Business' : 'Person'}</p>
+          <div class="acts"><button class="btn primary" data-act="goto-editor">${icon('pen', 15)} Continue editing</button><button class="btn" data-go="explore">Change template</button></div></div>
+      </article>
+      <section class="saved-list" aria-label="Saved designs"><div class="hd"><h2 class="h3">Saved designs</h2>${saved.length ? '<a class="link" href="#/designs">View all</a>' : ''}</div>
+        ${saved.length ? saved.map(d => `<button class="saved-row" data-act="open-design" data-did="${d.id}"><div><b>${esc(d.name)}</b><span>${esc((lib.byId[d.templateId] || {}).name || 'Template')} · ${ago(d.updated)}</span></div>${icon('right', 16)}</button>`).join('')
+          : empty('layers', 'No saved designs', 'Use Save design in the editor and it will appear here.')}</section>
+    </div>
 
     <div class="row-head"><h2 class="h2">Recently used</h2>${recents.length ? '<a href="#/recent">View all</a>' : ''}</div>
-    ${recents.length ? `<div class="strip">${cards(recents, D)}</div>` : empty('clock', 'Nothing used yet', 'Templates you customize show up here so you can jump back in.', '<button class="btn" data-go="explore">Find a template</button>')}
+    ${recents.length ? `<div class="grid-cards">${cards(recents.slice(0, 4), D)}</div>` : empty('clock', 'No templates used yet', 'Templates you customize appear here so you can return to them.', '<button class="btn" data-go="explore">Find a template</button>')}
 
-    <div class="row-head"><h2 class="h2">Favorite signatures</h2>${favs.length ? '<a href="#/favorites">View all</a>' : ''}</div>
-    ${favs.length ? `<div class="strip">${cards(favs, D)}</div>` : empty('heart', 'No favorites yet', 'Tap the heart on any template to keep it here.', '<button class="btn" data-go="explore">Explore templates</button>')}`;
+    <div class="row-head"><h2 class="h2">Recommended templates</h2><a href="#/explore">Browse all ${num(lib.count)}</a></div>
+    <div class="grid-cards" id="dash-rec">${cards(rec, D, s.design.templateId)}</div>
+
+    <div class="row-head"><h2 class="h2">Featured collections</h2><a href="#/explore">All ${SC.CATEGORIES.length} collections</a></div>
+    <div class="colls">${colls}</div>
+
+    <div class="row-head"><h2 class="h2">Favorites</h2>${favs.length ? '<a href="#/favorites">View all</a>' : ''}</div>
+    ${favs.length ? `<div class="grid-cards">${cards(favs.slice(0, 4), D)}</div>` : empty('heart', 'No favorites yet', 'Select the heart on any template to keep it here.', '<button class="btn" data-go="explore">Explore templates</button>')}
+
+    <div class="row-head"><h2 class="h2">Browse by design system</h2><span class="muted small">${SC.SYSTEMS.length} systems, ${SC.BLUEPRINTS.length} layouts each</span></div>
+    <div class="sys-grid">${systems.map(ds => `<button class="sys" data-act="open-system" data-ds="${ds.id}">${bars(ds)}<b>${esc(ds.name)}</b><span>${esc(ds.mood)}</span></button>`).join('')}</div>`;
     app.navIds = rec.map(t => t.id);
     return { html, mount(root) { fitSoon(root); } };
   };
@@ -93,7 +104,6 @@
   /* ============ Explorer ============ */
   const FACET_DEFS = [
     { k: 'group', label: 'Style', all: 'All styles', order: SC.GROUPS },
-    { k: 'category', label: 'Category', all: 'All categories', order: SC.CATEGORIES },
     { k: 'industry', label: 'Industry', all: 'All industries', order: SC.INDUSTRIES },
     { k: 'layout', label: 'Layout type', all: 'All layouts', order: Object.keys(SC.LAYOUT_LABELS).map(k => SC.LAYOUT_LABELS[k]) },
     { k: 'typo', label: 'Typography', all: 'All typography', order: ['Clean sans', 'Bold sans', 'Classic serif', 'Elegant serif', 'Monospace'] },
@@ -143,8 +153,7 @@
       }
     }
     const html = `
-      <div class="page-head"><div><h1 class="display">Explore templates</h1><p class="lead" id="ex-sub"></p></div>
-        <button class="btn primary" data-act="new-design">${icon('plus', 17)} Create new signature</button></div>
+      <div class="page-head"><div><h1 class="display">Explore templates</h1><p class="lead" id="ex-sub"></p></div></div>
       <div class="toolbar">
         <div class="search"><span class="sr"><label for="ex-q">Search templates</label></span>${icon('search', 18)}<input id="ex-q" class="input" type="search" placeholder="Search name, style, industry, category or tag" value="${esc(ex.q)}" autocomplete="off"></div>
         <label class="sr" for="ex-sort">Sort templates</label>
@@ -153,8 +162,9 @@
         <div class="seg" role="group" aria-label="Preview background"><button data-act="pv-bg" data-v="light" aria-pressed="${store.s.settings.previewBg === 'light'}">Light bg</button><button data-act="pv-bg" data-v="dark" aria-pressed="${store.s.settings.previewBg === 'dark'}">Dark bg</button></div>
         <button class="btn filter-toggle" data-act="filters-toggle">${icon('filter', 16)} Filters</button>
       </div>
-      <div class="ex"><aside class="glass filters" id="ex-filters" aria-label="Filters"></aside>
-        <section><div class="chips" id="ex-chips"></div><div class="result-line"><span id="ex-count"></span><span class="muted small">Popular ranks editor picks and the templates you use most</span></div>
+      <div class="catrail" id="ex-cats" role="group" aria-label="Categories"></div>
+      <div class="ex"><aside class="filters" id="ex-filters" aria-label="Filters"></aside>
+        <section><div class="chips" id="ex-chips"></div><div class="result-line"><span id="ex-count"></span><span class="muted small">Popular ranks editor picks and your most used templates</span></div>
           <div class="grid-cards" id="ex-grid" aria-live="polite"></div><nav class="pager" id="ex-pager" aria-label="Pagination"></nav></section></div>`;
     return {
       html,
@@ -190,6 +200,9 @@
     } else paint();
     const fl = $('#ex-filters', root); if (fl) { const sc = fl.scrollTop; fl.innerHTML = filtersHTML(ex); fl.scrollTop = sc; }
     $('#ex-chips', root).innerHTML = chipsHTML(ex);
+    const cf = lib.facet(ex, 'category');
+    $('#ex-cats', root).innerHTML = `<button class="chip" data-ex="category" data-v="" aria-pressed="${!ex.category}">All</button>` + SC.CATEGORIES.filter(c => cf[c] || ex.category === c).map(c => `<button class="chip" data-ex="category" data-v="${esc(c)}" aria-pressed="${ex.category === c}">${esc(c)} <em>${num(cf[c] || 0)}</em></button>`).join('');
+    const onCat = $('#ex-cats [aria-pressed="true"]', root); if (onCat && ex.category) onCat.scrollIntoView({ inline: 'center', block: 'nearest' });
     const from = list.length ? (ex.page - 1) * pp + 1 : 0, to = Math.min(list.length, ex.page * pp);
     $('#ex-count', root).innerHTML = list.length === lib.count
       ? `Showing <b>${from}–${to}</b> of <b>${num(lib.count)}</b> templates`
@@ -234,21 +247,41 @@
   app.lp = lp;
 
   /* ============ My designs ============ */
+  const dz = { q: '', sort: 'updated' };
+  const dzList = () => {
+    let l = store.s.designs.slice();
+    if (dz.q) { const q = dz.q.toLowerCase(); l = l.filter(d => (d.name + ' ' + ((lib.byId[d.templateId] || {}).name || '')).toLowerCase().includes(q)); }
+    return l.sort(dz.sort === 'name' ? (x, y) => x.name.localeCompare(y.name) : (x, y) => y.updated - x.updated);
+  };
+  function paintDesigns() {
+    const g = $('#dz-grid'); if (!g) return;
+    const l = dzList();
+    g.innerHTML = l.length ? l.map(designCard).join('') : `<div style="grid-column:1/-1">${empty('search', 'No designs match', 'Try a different name or template.')}</div>`;
+    const c = $('#dz-count'); if (c) c.textContent = `${num(l.length)} of ${num(store.s.designs.length)} design${store.s.designs.length === 1 ? '' : 's'}`;
+    fitSoon(g);
+  }
   V.designs = () => {
     const s = store.s;
-    const html = `<div class="page-head"><div><h1 class="display">My designs</h1><p class="lead">Saved signatures live in this browser. Export a design file to move it to another device.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="import-open">${icon('upload', 16)} Import design</button><button class="btn primary" data-act="new-design">${icon('plus', 17)} New design</button></div></div>
-      ${s.designs.length ? `<div class="dgrid">${s.designs.map(designCard).join('')}</div>` : empty('layers', 'No saved designs yet', 'Open the editor, customize a template, and choose Save design. You can also import a design file.', '<button class="btn primary" data-act="new-design">Create your first design</button>')}`;
-    return { html, mount(root) { fitSoon(root); } };
+    const html = `<div class="page-head"><div><h1 class="display">My designs</h1><p class="lead">Saved signatures live in this browser. Export a design file to move one to another device.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="import-open">${icon('upload', 16)} Import design</button><button class="btn primary" data-act="new-design">${icon('plus', 16)} New design</button></div></div>
+      ${s.designs.length ? `<div class="toolbar"><div class="search"><label class="sr" for="dz-q">Search designs</label>${icon('search', 16)}<input id="dz-q" class="input" type="search" placeholder="Search designs" value="${esc(dz.q)}" autocomplete="off"></div>
+        <label class="sr" for="dz-sort">Sort designs</label><select id="dz-sort" class="select"><option value="updated">Sort: Last edited</option><option value="name">Sort: Name</option></select></div>
+        <p class="muted small" id="dz-count" style="margin-bottom:12px"></p><div class="dgrid" id="dz-grid"></div>`
+        : empty('layers', 'No saved designs yet', 'Customize a template in the editor and choose Save design, or import a design file.', '<button class="btn primary" data-act="new-design">Create your first design</button>')}`;
+    return { html, mount() { const sel = $('#dz-sort'); if (sel) sel.value = dz.sort; paintDesigns(); } };
   };
+  document.addEventListener('input', e => { if (e.target.id === 'dz-q') { dz.q = e.target.value; paintDesigns(); } });
+  document.addEventListener('change', e => { if (e.target.id === 'dz-sort') { dz.sort = e.target.value; paintDesigns(); } });
   function designCard(d) {
     const t = lib.byId[d.templateId], { D } = SC.engine.prepare(d);
     const dk = store.s.settings.previewBg === 'dark';
     const cur = store.s.design.id === d.id;
     return `<article class="tcard design-card" data-did="${d.id}">
       <div class="tprev${dk ? ' dk' : ''}" data-act="open-design" role="button" tabindex="0" aria-label="Open ${esc(d.name)}"><div class="tfit"><div class="tin">${SC.engine.render(t, D, d.style)}</div></div></div>
-      <div class="dc-body"><b>${esc(d.name)}</b><span class="muted small">${esc(t.name)} · ${d.mode === 'business' ? 'Business' : 'Person'} · saved ${ago(d.updated)}${cur ? ' · open in editor' : ''}</span></div>
-      <div class="dc-act"><button class="btn sm primary" data-act="open-design">Open</button><button class="btn sm" data-act="dup-design">Duplicate</button><button class="btn sm" data-act="rename-design">Rename</button><button class="btn sm" data-act="export-design">Export</button><button class="btn sm danger icon" data-act="delete-design" aria-label="Delete ${esc(d.name)}">${icon('trash', 15)}</button></div></article>`;
+      <div class="dc-body"><b>${esc(d.name)}${cur ? '<span class="badge">Open in editor</span>' : ''}</b><span class="muted small">${esc(t.name)} · ${d.mode === 'business' ? 'Business' : 'Person'} · edited ${ago(d.updated)}</span></div>
+      <div class="dc-act"><button class="btn sm primary" data-act="open-design">Open</button>
+        <div class="menu-wrap"><button class="btn sm icon" data-act="menu" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for ${esc(d.name)}">${icon('more', 16)}</button>
+          <div class="menu" role="menu" hidden><button role="menuitem" data-act="rename-design">Rename</button><button role="menuitem" data-act="dup-design">Duplicate</button><button role="menuitem" data-act="export-design">Export design file</button><hr><button role="menuitem" class="danger" data-act="delete-design">Delete</button></div></div></div></article>`;
   }
 
   /* ============ Preview modal ============ */
